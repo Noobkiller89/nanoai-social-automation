@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NanoAI Technical Manual v3.0</title>
+<style>
+        :root {
+            --bg-body: #050505;
+            --bg-panel: #0a0a0e;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #3b82f6;
+            --green: #10b981;
+            --purple: #8b5cf6;
+            --orange: #f59e0b;
+        }
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        h1, h2, h3 { color: #fff; }
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+        .hero-title {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #fff, #a1a1aa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0 0 16px 0;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 40px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+        }
+        .section-num {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .section-header h2 { margin: 0; font-size: 24px; }
+        
+        /* Mockup containers */
+        .screen-mockup {
+            background: #000;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: auto;
+        }
+        .click-box {
+            background: rgba(59, 130, 246, 0.05);
+            border-left: 3px solid #3b82f6;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .click-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #60a5fa;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .info-box {
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid #10b981;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #34d399;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        code {
+            background: rgba(255,255,255,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #e4e4e7;
+        }
+    
+    .click-mechanics-box {
+        background: rgba(99, 102, 241, 0.08);
+        border-left: 4px solid #6366f1;
+        padding: 16px 20px;
+        margin: 20px 0;
+        border-radius: 0 12px 12px 0;
+    }
+    .click-mechanics-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #818cf8;
+        font-weight: 900;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .click-step {
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #e4e4e7;
+    }
+    .click-step strong {
+        color: #a5b4fc;
+    }
+    .click-step code {
+        background: rgba(0,0,0,0.3);
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #38bdf8;
+        font-size: 12px;
+    }
+
+    </style>
+</head>
+<body>
+<div class="container">
+<div class="hero">
+<span style="font-size: 10px; font-weight: 900; color: #10b981; letter-spacing: 2px; text-transform: uppercase;">v3.0 • Marzo 2026</span>
+<h1 class="hero-title">NanoAI Technical Manual</h1>
+<p class="hero-subtitle">Documentación oficial de la arquitectura, interfaz y flujos de usuario de la plataforma NanoAI. Escrito 100% desde cero basándose en el código fuente actual.</p>
+</div>
+<section class="section">
+<div class="section-header"><span class="section-num">INTRO</span><h2>Arquitectura de Navegación (Los 7 Tabs)</h2></div>
+<p>El dashboard principal de NanoAI (<code>DashboardLayout.tsx</code>) se compone de <strong>7 vistas principales (tabs)</strong> más el gestor de workspaces global. El antiguo "Command Center" y "Cuentas" fueron consolidados para un flujo más lineal y premium.</p>
+<ol>
+<li><strong>Estado de Mando</strong> (<code>overview</code>): Dashboard principal. 4 Pilares estratégicos, desglose por red social y el Wall of Success.</li>
+<li><strong>Campañas y Objetivos</strong> (<code>campaigns</code>): El Command Center táctico. Árbol de Campaña &gt; AdSet &gt; Anuncio, con KPIs y alertas detalladas para todas las redes.</li>
+<li><strong>Rendimiento e IA</strong> (<code>kpi</code>): El motor estratégico. Definición global de ROAS, CPA y reglas de gasto, junto con el feed de alertas críticas del Sovereign Engine.</li>
+<li><strong>Crear</strong> (<code>create</code>): El Creative Pipeline de 6 pasos con Meta/Imagen IA.</li>
+<li><strong>Organic Studio</strong> (<code>organic</code>): Gestor de contenido y mallas estratégicas para redes no pagadas.</li>
+<li><strong>Video Studio</strong> (<code>video</code>): Editor no lineal para video publicitario.</li>
+<li><strong>Configuración</strong> (<code>integrations</code>): Gestión de Empresa, pools de APIs Multi-Token Round-Robin y Backup.</li>
+</ol>
+<div class="info-box">
+<div class="info-label">Sidebar y Workspaces</div>
+<p>La selección de clientes/agencias se hace directamente desde el menú desplegable en la parte superior del <strong>Sidebar izquierdo</strong>. El botón "Añadir Cliente" lleva al usuario directamente a Configuración.</p>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 0: GLOBAL SIDEBAR Y TOPBAR -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="sidebar-layout">
+<div class="section-header"><span class="section-num">CORE</span><h2>🌐 Sidebar y Navegación Global (DashboardLayout.tsx)</h2></div>
+<p>Toda la arquitectura de la aplicación está contenida en <code>DashboardLayout.tsx</code>. Este componente maneja la barra lateral fija (194px de ancho) y <strong>elimina las obsoletas "Top Bars" redundantes y diseños antiguos</strong> interconectando directamente los 7 tabs estratégicos de la versión 2026.</p>
+<!-- MOCKUP: Sidebar -->
+<div class="screen-mockup p-6 bg-[#050505] flex justify-center">
+<aside class="w-[194px] flex-shrink-0 flex flex-col h-[550px] border border-white/10 rounded-2xl overflow-hidden relative shadow-[0_0_40px_rgba(0,0,0,0.8)]" style="background: rgba(8,8,12,0.98); backdrop-filter: blur(20px);">
+<!-- Logo & Back -->
+<div class="p-3 border-b border-white/5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg">
+<svg class="text-black w-3 h-3 stroke-[3px]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"></path></svg>
+</div>
+<div>
+<p class="text-white font-black text-[11px] leading-none tracking-tighter">NanoAI</p>
+<p class="text-zinc-500 text-[6px] font-black uppercase tracking-widest mt-0.5">Sovereign OS</p>
+</div>
+</div>
+</div>
+<!-- Workspace Switcher -->
+<div class="p-1.5 border-b border-white/5">
+<p class="text-[6px] font-black text-zinc-500 uppercase tracking-widest mb-1 px-1.5 leading-none">AGENCIA</p>
+<button class="w-full flex items-center gap-2 p-1.5 rounded bg-white/5 hover:bg-white/10 transition-all">
+<div class="w-6 h-6 rounded overflow-hidden flex-shrink-0 border border-white/10 bg-indigo-500/20 flex items-center justify-center">
+<span class="text-[10px] text-indigo-400 font-black">N</span>
+</div>
+<div class="flex-grow min-w-0 text-left">
+<p class="text-white text-[9px] font-black underline decoration-white/10 underline-offset-2 truncate">Agencia Elite</p>
+<p class="text-zinc-600 text-[6px] font-bold uppercase">AGENCIA</p>
+</div>
+<svg class="w-2 h-2 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</div>
+<!-- Client Active Info -->
+<div class="p-4 flex flex-col items-center border-b border-white/5 bg-gradient-to-b from-white/5 to-transparent relative">
+<div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent"></div>
+<div class="w-12 h-12 rounded-2xl mb-2 overflow-hidden border border-white/10 shadow-[0_0_15px_rgba(16,185,129,0.1)] relative group bg-emerald-900/40 flex items-center justify-center">
+<span class="text-2xl font-black text-emerald-500">🌿</span>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-black flex items-center justify-center border border-white/10">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+</div>
+</div>
+<h3 class="text-[11px] font-black text-white text-center tracking-tight leading-tight">EcoStyle Fashion</h3>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="text-[7px] text-zinc-500 font-bold tracking-widest uppercase">Target ROAS</span>
+<span class="text-[8px] text-emerald-400 font-black px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">4.5x</span>
+</div>
+</div>
+<!-- 7 TRUE TABS NAVIGATION -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-2 space-y-0.5 mt-2">
+<p class="text-[6px] font-black text-zinc-600 uppercase tracking-widest px-2 mb-1">Estrategia y Mando</p>
+<button class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/10 border border-white/5 relative group text-left">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 bg-emerald-500 rounded-r-full shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+<span class="text-[10px] font-black text-white capitalize tracking-wide hidden sm:block">🎯 Estado de Mando</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-zinc-500 hover:bg-white/5 hover:text-zinc-300 transition-all text-left">
+<span class="text-[10px] font-bold capitalize tracking-wide hidden sm:block">📣 Campañas y Objetivos</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-zinc-500 hover:bg-white/5 hover:text-zinc-300 transition-all text-left">
+<span class="text-[10px] font-bold capitalize tracking-wide hidden sm:block">🧠 Rendimiento e IA</span>
+</button>
+<p class="text-[6px] font-black text-zinc-600 uppercase tracking-widest px-2 mb-1 mt-3">Producción Automática</p>
+<button class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-zinc-500 hover:bg-white/5 hover:text-zinc-300 transition-all text-left">
+<span class="text-[10px] font-bold capitalize tracking-wide hidden sm:block">🪄 Crear (ADN Pipeline)</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-zinc-500 hover:bg-white/5 hover:text-zinc-300 transition-all text-left">
+<span class="text-[10px] font-bold capitalize tracking-wide hidden sm:block">🌿 Organic Studio</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-zinc-500 hover:bg-white/5 hover:text-zinc-300 transition-all text-left">
+<span class="text-[10px] font-bold capitalize tracking-wide hidden sm:block">🎬 Video Studio</span>
+</button>
+<p class="text-[6px] font-black text-zinc-600 uppercase tracking-widest px-2 mb-1 mt-3">Sistema</p>
+<button class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-zinc-500 hover:bg-white/5 hover:text-zinc-300 transition-all text-left">
+<span class="text-[10px] font-bold capitalize tracking-wide hidden sm:block">⚙️ Configuración (API)</span>
+</button>
+</div>
+</aside>
+</div>
+</section>
+<!-- MOCKUP: Global Topbar -->
+<div class="screen-mockup mt-6 bg-transparent p-0">
+<header class="h-10 flex items-center justify-between px-3 rounded-xl border border-white/5" style="background: rgba(8,8,12,0.9); backdrop-filter: blur(24px) saturate(160%);">
+<!-- Left: Pulse Monitor & Sync -->
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2.5 px-2.5 py-1 rounded-lg bg-white/[0.01] border border-white/5 cursor-pointer">
+<div class="relative">
+<svg class="text-emerald-500 w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+<div class="absolute inset-0 rounded-full blur-sm bg-emerald-500 animate-pulse opacity-40"></div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5 leading-none">
+<span class="text-[9px] font-black text-white uppercase tracking-tight">V10 PRO SYSTEM</span>
+<span class="px-1 py-[2px] rounded text-[6px] font-black uppercase bg-emerald-500/10 text-emerald-500 leading-none">PULSE ACTIVE</span>
+</div>
+<div class="flex items-center gap-2 leading-none mt-1">
+<span class="text-[7px] font-bold text-zinc-600 uppercase">48ms Latency</span>
+<span class="text-[7px] font-bold text-blue-500/70 uppercase">Sync: Agency</span>
+</div>
+</div>
+</div>
+<!-- Client active bredcrumb -->
+<div class="flex items-center gap-4">
+<div class="h-px w-4 rounded-full bg-zinc-800"></div>
+<div class="flex flex-col">
+<p class="text-white font-black text-[10px] tracking-tight leading-none mb-1">EcoStyle Fashion</p>
+<span class="text-[6px] text-zinc-600 font-bold uppercase tracking-widest leading-none">ECOMMERCE · ESTADO DE MANDO</span>
+</div>
+<!-- Link button -->
+<button class="p-1 rounded bg-white/5 text-zinc-500"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></button>
+</div>
+</div>
+<!-- Right: Notifications & Settings -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[8px] font-black uppercase text-zinc-500 hover:text-white border border-white/5">
+<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> 
+                        Config
+                    </button>
+<button class="text-zinc-500 hover:text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></button>
+</div>
+</header>
+</div>
+<div class="info-box mt-4">
+<div class="info-label">Info del Topbar Real</div>
+<p>Se removieron intencionalmente las métricas duras (ej. Global ROAS) del Topbar global para evitar lecturas de datos falsos. Ahora exclusivamente contiene el Monitor Sovereign (Sincronización), Breadcrumbs y atajos a Configuración. Las métricas del negocio residen exclusivamente dentro del <strong>Estado de Mando</strong> y <strong>Rendimiento e IA</strong>.</p>
+</div>
+<!-- TAB 1: ESTADO DE MANDO -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="tab-overview">
+<div class="section-header"><span class="section-num">TAB 1/7</span><h2>🎯 Estado de Mando (Executive Dashboard)</h2></div>
+<p>El <strong>Estado de Mando</strong> (<code>ExecutiveSummary.tsx</code>) es el punto de entrada principal. Presenta una vista holística consolidada en 4 pilares y desglosada por plataformas de pauta en tiempo real usando Live API.</p>
+<h3 id="r-pillars">1.1 Pilares Estratégicos</h3>
+<p>4 Tarjetas clicables gigantes. La lógica matemática define qué tarjeta recibe el foco (borde brlllante, scale 1.02) dependiendo del <strong>Objetivo Principal</strong> seleccionado (SALES, LEAD_GENERATION, OUTBOUND_TRAFFIC, BRAND_AWARENESS).</p>
+<!-- MOCKUP: 4 Pillars -->
+<div class="screen-mockup p-4 bg-[#0a0a0f]">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- SALES -->
+<div class="p-6 md:p-8 rounded-[2.5rem] border relative overflow-hidden group cursor-pointer transition-all duration-300 bg-emerald-500/10 shadow-[0_0_40px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500/50 scale-[1.02] border-white/20">
+<div class="absolute bottom-0 left-0 right-0 h-2/3 opacity-20 pointer-events-none" style="background: linear-gradient(to top, rgba(16,185,129,0.8), transparent)"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<div class="p-1.5 rounded-xl bg-white/5 text-emerald-400">⊕</div>
+<span class="text-[9px] font-black uppercase tracking-widest text-white">Performance (Ventas)</span>
+</div>
+<p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1">Ingresos</p>
+<h4 class="text-3xl font-black tracking-tighter mb-8 text-white">$147,680</h4>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 mt-auto">
+<div class="flex flex-col"><span class="text-[12px] font-black text-emerald-400">5.2x</span><span class="text-[7.5px] font-bold text-zinc-600 uppercase tracking-widest leading-tight">ROAS</span></div>
+<div class="flex flex-col"><span class="text-[12px] font-black text-emerald-400">$46.0</span><span class="text-[7.5px] font-bold text-zinc-600 uppercase tracking-widest leading-tight">CPA</span></div>
+<div class="flex flex-col"><span class="text-[12px] font-black text-emerald-400">620</span><span class="text-[7.5px] font-bold text-zinc-600 uppercase tracking-widest leading-tight">CONV</span></div>
+</div>
+</div>
+</div>
+<!-- LEADS -->
+<div class="p-6 md:p-8 rounded-[2.5rem] border border-white/5 relative overflow-hidden group cursor-pointer transition-all duration-300 bg-zinc-900/60 hover:bg-blue-500/5 hover:border-white/10">
+<div class="absolute bottom-0 left-0 right-0 h-2/3 opacity-20 pointer-events-none" style="background: linear-gradient(to top, rgba(96,165,250,0.8), transparent)"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<div class="p-1.5 rounded-xl bg-white/5 text-blue-400">👤</div>
+<span class="text-[9px] font-black uppercase tracking-widest text-zinc-500">Growth (Leads)</span>
+</div>
+<p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1">Leads Totales</p>
+<h4 class="text-3xl font-black tracking-tighter mb-8 text-zinc-300">620</h4>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 mt-auto">
+<div class="flex flex-col"><span class="text-[12px] font-black text-blue-400">$46.00</span><span class="text-[7.5px] font-bold text-zinc-600 uppercase tracking-widest leading-tight">CPA</span></div>
+<div class="flex flex-col"><span class="text-[12px] font-black text-blue-400">1.2%</span><span class="text-[7.5px] font-bold text-zinc-600 uppercase tracking-widest leading-tight">CTR</span></div>
+<div class="flex flex-col"><span class="text-[12px] font-black text-blue-400">$92/d</span><span class="text-[7.5px] font-bold text-zinc-600 uppercase tracking-widest leading-tight">GASTO</span></div>
+</div>
+</div>
+</div>
+<!-- TRAFFIC & BRANDING OMITTED FOR BREVITY -->
+</div>
+</div><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Pilares Tácticos)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Click en Tarjeta (Ej: SALES):</strong> Despacha `setSelectedObjective('SALES')`. React oscurece el fondo y pinta la tarjeta elegida con borde neón indicando el filtro activo.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Disparo de Acción UI:</strong> Inmediatamente la aplicación invoca el componente `ObjectiveDrilldownModal` que cubre toda la vista actual, filtrando obligatoriamente todas las métricas para mostrar únicamente la salud del Pilar cliceado.</div></div>
+<h3 id="r-drilldown">1.2 Modal de Drilldown (Análisis Profundo)</h3>
+<p>Hacer click en un Pilar levanta un modal (z-index 100) opacando el fondo usando <code>backdrop-blur-3xl bg-black/40</code>. Muestra el historial gráfico (Recharts AreaChart) del KPI y extrae automáticamente el <strong>Best Asset</strong> y <strong>Best Campaign</strong> alineados estricta y algorítmicamente a la métrica seleccionada.</p><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Modal Dinámico y Gráficas Recharts)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Hover en la Curva de Retorno (Gráfica):</strong> Dispara el `CustomTooltip`. Interpola la coordenada temporal X y revela la carga financiera exacta ganada/perdida en ese día particular.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Click en Botón 'Close' o Fondo:</strong> Destruye el Layer de framer-motion y devuelve limpiamente a la vista de los 4 pilares.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>3. Click Botón Morado 'Sovereign Optimization' (Mejor Anuncio):</strong> Acción táctica suprema. Este click **extrae todas las variables de este anuncio ganador histórico**, lanza un evento `nanoai:navigate(tabs.CREATE)` e inyecta esa imagen en el Tab #4 (Crear) para que la IA lo use de plantilla y regenere variaciones automáticamente.</div></div>
+<h3 id="r-platforms">1.3 Clasificación de Redes</h3>
+<p>Mapeo en vivo de Meta, Google, TikTok y YouTube. Representadas en tarjetas redondeadas <code>rounded-[1.5rem] bg-zinc-900/40 border border-white/5</code> con un <code>hover:bg-white/[0.03]</code>.</p>
+<h3 class="mt-8" id="r-intel-stream">1.5 Intel Stream (Puente Táctico hacia Rendimiento)</h3>
+<p>Ubicado al pie del Estado de Mando, el <strong>Intel Stream</strong> es el canal nervioso del bot. Muestra un "feed" vivo de alertas rojas (Pérdidas de CPA) o verdes (Oportunidades de Escala) procesadas matemáticamente en background sobre todas tus campañas activas.</p>
+<div class="info-box mb-6 border-l-purple-500/50 bg-gradient-to-r from-purple-500/10 to-transparent">
+<div class="info-label text-purple-400">Concepto Central: El Periscopio al Tab 3</div>
+<p class="mb-2 text-zinc-300">El Intel Stream NO es una herramienta de gestión pasiva. Es literalmente un embudo conceptual dirigido a la pestaña <strong>Rendimiento e IA (Tab 3)</strong>. En lugar de forzarte a leer docenas de gráficas de Rendimiento Diariamente, la IA procesa ese Tab en el fondo y solo expone aquí las piezas que requieren tu atención inmediata.</p>
+<ul class="list-disc ml-6 space-y-2 text-sm text-zinc-400">
+<li><strong>Oportunidades Escala (Verde):</strong> El sistema evaluó Rendimiento y noto que un anuncio tiene <em>alto momentum</em>. Clicar aquí te teletransporta a las entrañas del AdSet en Tab 3 para aprobar su escalado monetario.</li>
+<li><strong>Correcciones Críticas (Rojo):</strong> El motor halló un AdSet desangrando presupuesto. Clicar te arroja directamente al microscopio de Tab 3 para que apagues el activo o ejecutes "El Fix".</li>
+</ul>
+</div>
+
+<!-- MOCKUP: INTEL STREAM -->
+<div class="screen-mockup p-6 md:p-8 rounded-[3rem] bg-[#0a0a0f] border border-white/5 mt-4">
+<!-- HEADER -->
+<div class="flex items-center justify-between mb-6">
+<div>
+<div classname="flex items-center gap-3">
+<span class="text-purple-400 font-bold mb-1">⚡ INTEL STREAM</span>
+</div>
+<p class="text-[9px] text-zinc-600 font-bold uppercase tracking-widest">Feed táctico de la red neuronal</p>
+</div>
+<button class="bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-[9px] font-black text-zinc-500 uppercase">
+                Ver Histórico
+            </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- COLUMNA POSITIVA (Oportunidades) -->
+<div class="bg-emerald-500/[0.02] border border-emerald-500/10 rounded-[2rem] p-4 flex flex-col h-full">
+<div class="flex items-center gap-2 mb-4 px-2">
+<div class="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400">📈</div>
+<h4 class="text-emerald-400 text-[10px] font-black tracking-widest uppercase italic">Oportunidades Escala</h4>
+</div>
+<!-- Card -->
+<div class="flex gap-4 p-4 rounded-3xl bg-white/[0.02] border border-emerald-500/20 hover:bg-emerald-500/5 cursor-pointer transition-all group">
+<div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">🎯</div>
+<div class="space-y-2 w-full text-left flex flex-col justify-between">
+<div>
+<div class="flex justify-between gap-2 mb-1">
+<h4 class="text-[10px] font-black text-white uppercase italic tracking-tight">ROAS &gt; 5.0x Detectado</h4>
+<span class="text-[7.5px] font-black text-zinc-600 uppercase">HACE MNS</span>
+</div>
+<p class="text-[9px] text-zinc-400 font-medium leading-relaxed">Camp. 'Ventas Q3' ha excedido su ROAS meta de 4.0x sostenidamente por 48hrs. Riesgo bajo para inyectar +20% prepusuesto.</p>
+</div>
+<div class="pt-1">
+<button class="flex items-center gap-1 text-[8px] font-black text-emerald-400 uppercase bg-emerald-500/10 px-2.5 py-1.5 rounded-lg">
+                                ✨ DISCUTIR
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMNA NEGATIVA (Peligros/Correcciones) -->
+<div class="bg-rose-500/[0.02] border border-rose-500/10 rounded-[2rem] p-4 flex flex-col h-full">
+<div class="flex items-center gap-2 mb-4 px-2">
+<div class="p-1.5 rounded-lg bg-rose-500/20 text-rose-400">📉</div>
+<h4 class="text-rose-400 text-[10px] font-black tracking-widest uppercase italic">Correcciones Críticas</h4>
+</div>
+<!-- Card -->
+<div class="flex gap-4 p-4 rounded-3xl bg-white/[0.02] border border-rose-500/20 hover:bg-rose-500/5 cursor-pointer transition-all group">
+<div class="flex-shrink-0 w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">⚠️</div>
+<div class="space-y-2 w-full text-left flex flex-col justify-between">
+<div>
+<div class="flex justify-between gap-2 mb-1">
+<h4 class="text-[10px] font-black text-white uppercase italic tracking-tight">CPA Límite Quebrado</h4>
+<span class="text-[7.5px] font-black text-zinc-600 uppercase">HACE 1 HR</span>
+</div>
+<p class="text-[9px] text-zinc-400 font-medium leading-relaxed">El conjunto 'Lookalike 1%' superó tu umbral de $40 con un histórico decreciente. El creativo sufre de alta fatiga visual.</p>
+</div>
+<div class="pt-1">
+<button class="flex items-center gap-1 text-[8px] font-black text-rose-400 uppercase bg-rose-500/10 px-2.5 py-1.5 rounded-lg relative z-10 hover:bg-rose-500/30 transition-colors">
+                                ✨ DISCUTIR
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;">
+<div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Eventos Globales del Feed)</div>
+<div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Click en CUALQUIER PARTE de la Tarjeta (Salto Dimensional):</strong> Ejecuta de inmediato <code>window.dispatchEvent(new CustomEvent("nanoai:navigate", {{ detail: ... }}))</code> transportándo la vista del usuario radicalmente desde la página local ("Estado de Mando" Tab 1) hasta el Panel "Rendimiento e IA" (Tab 3) e instalando instantáneamente un filtro local enfocado precisa y quirúrgicamente sobre el AdSet responsable de la alerta.</div>
+<div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Click Estricto en Botón Interno "✨ DISCUTIR" (Interceptación Pura):</strong> Al picar ese botón en específico, la propagación del click al contenedor padre se bloquea mediante <code>e.stopPropagation()</code>. En lugar de cambiarte del Tab, el React Root en <code>App.tsx</code> invoca al copilot usando el Payload completo del error/oportunidad. El Chat sube y el Bot argumenta exhaustivamente en lenguaje natural, y a base de tu dictamen allí, puede correr el Auto-Scale o Auto-Pause de Campaign.</div>
+</div>
+<h3 class="mt-8" id="r-wall-of-success">1.4 Wall of Success (Anuncios Ganadores)</h3>
+<p>Debajo del desglose de plataformas aparece el <strong>Wall of Success</strong>, una galería horizontal de los anuncios con mejor ROAS del cliente. Cada tarjeta muestra el creativo (imagen o video thumbnail), nombre del anuncio y KPIs clave.</p>
+<div class="click-mechanics-box" style="background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;">
+<div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #34d399; font-weight: 900; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">🖱️ AL HACER CLICK EN UN ANUNCIO DEL WALL OF SUCCESS</div>
+<p style="font-size: 13px; color: #d4d4d8; line-height: 1.6; margin: 0;">Se abre el <strong>Asset Modal</strong>: panel lateral con la imagen a tamaño completo, métricas detalladas (ROAS, CTR, CPA, Gasto, Conversiones, Status), y botones para "🪄 Crear Variación" (navega a Crear con el anuncio ganador pre-cargado como DNA base) y para abrir la campaña en Campañas y Objetivos.</p>
+</div>
+
+</section>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 2: CAMPAÑAS Y OBJETIVOS -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="tab-campaigns">
+<div class="section-header"><span class="section-num">TAB 2/7</span><h2>📡 Campañas y Objetivos (Tactical Radar)</h2></div>
+<p>El hub táctico de <code>CampaignsView.tsx</code>. Provee navegación jerárquica estilo árbol: <strong>Campaña &gt; AdSet &gt; Creative/Ad</strong>. <strong>Es fundamental entender que aquí es donde se definen los KPIs exactos</strong> con los que vamos a medir el rendimiento general (ej. establecer la meta de gasto, el ROAS o CPA deseado para que la red neuronal lo tenga como Baseline).</p>
+<div class="info-box mb-6">
+<div class="info-label">Arquitectura Táctica (Graph API)</div>
+<p class="mb-2">La pestaña de <strong>Campañas y Objetivos</strong> no es solo una tabla de lectura. Es una interfaz bidireccional conectada directamente al <strong>Meta Graph API</strong> y <strong>TikTok Business API</strong>. Se basa en tres pilares conceptuales:</p>
+<ul class="list-disc ml-6 space-y-1 text-zinc-300">
+<li><strong>Mapeo Jerárquico 1:1:</strong> La interfaz emula la estructura oficial de las redes sociales. <code>Campaña -&gt; AdSet (Conjunto) -&gt; Ad (Anuncio)</code>. Modificar cualquier estado aquí (Play/Pause) no necesita confirmación, se refleja en vivo en la plataforma de destino.</li>
+<li><strong>Control de Presupuesto (Budgets API):</strong> El dinero rige a la Inteligencia Artificial. Al cambiar el text-input numérico del presupuesto, el Sovereign Engine despacha un <code>PUT</code> encriptado para actualizar el límite de gasto diario del AdSet remoto en menos de 100ms.</li>
+<li><strong>Zona Cero de KPIs (Definición de Meta):</strong> Mientras que en el Tab 3 evaluamos, <strong>aquí es donde definimos las reglas de juego</strong>. A nivel de AdSet se le impone al Robot cuál es nuestro "ROAS Mínimo" o nuestro "CPA Objetivo". Si el sistema detecta que Meta Ads no cumple este target durante 48hrs, se emitirá una Alerta Crítica en el Panel de Rendimiento (Tab 3).</li>
+</ul>
+</div>
+<h3 id="r-campaign-list">2.1 Lista de Campañas</h3>
+<p>Itera sobre <code>activeClient.campaigns</code>. Cada tarjeta representa una campaña y al hacer click expande sus AdSets asociados. Contiene botones de rápido acceso (Play/Pause, Eliminar, Visual Lab).</p>
+<!-- MOCKUP: Campaign Card -->
+<div class="screen-mockup p-4 bg-[#0a0a0f]">
+<div class="mb-4 flex items-center gap-2">
+<button class="px-4 py-2 text-[9px] font-black uppercase tracking-widest text-zinc-400 bg-white/5 rounded-full hover:bg-white/10 hover:text-white transition-all">Todas Las Redes</button>
+<button class="px-4 py-2 text-[9px] font-black uppercase tracking-widest text-[#1877f2] bg-[#1877f2]/10 rounded-full border border-[#1877f2]/30 shadow-[0_0_15px_rgba(24,119,242,0.15)]">META</button>
+</div>
+<div class="p-4 md:p-5 rounded-[2rem] bg-zinc-900 border border-emerald-500/20 shadow-[0_4px_30px_rgba(16,185,129,0.05)] transition-all cursor-pointer">
+<div class="flex flex-col lg:flex-row justify-between gap-6">
+<!-- Left: Metadata -->
+<div class="flex items-start gap-4">
+<div class="flex flex-col gap-2 relative z-10">
+<!-- Network Dots -->
+<div class="flex -space-x-1">
+<div class="w-4 h-4 rounded-full border border-black bg-[#1877f2] flex items-center justify-center text-[8px] text-white">M</div>
+</div>
+<button class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-400 hover:scale-110 transition-transform shadow-lg border border-white/5 z-20"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="16" width="4" x="6" y="4"></rect><rect height="16" width="4" x="14" y="4"></rect></svg></button>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[8px] font-black tracking-widest uppercase border border-emerald-500/30">ACTIVA</span>
+<span class="text-[8px] text-zinc-500 font-bold tracking-widest uppercase italic border border-white/10 px-2 py-0.5 rounded-full">CONVERSIONS</span>
+</div>
+<h3 class="text-sm md:text-base font-black text-white tracking-tight uppercase leading-snug">Campaña Principal Ventas 2026</h3>
+</div>
+</div>
+<!-- Right: Metrics -->
+<div class="flex flex-col justify-center sm:min-w-[400px]">
+<div class="grid grid-cols-3 gap-6 mb-3">
+<div><p class="text-sm md:text-lg font-black text-blue-400">5.2x</p><p class="text-[7.5px] md:text-[8px] font-bold text-zinc-500 uppercase tracking-widest">ROAS</p></div>
+<div class="text-center"><p class="text-sm md:text-lg font-black text-emerald-400">145</p><p class="text-[7.5px] md:text-[8px] font-bold text-zinc-500 uppercase tracking-widest">CONV</p></div>
+<div class="text-right"><p class="text-sm md:text-lg font-black text-zinc-300 font-mono">$1,240</p><p class="text-[7.5px] md:text-[8px] font-bold text-zinc-500 uppercase tracking-widest">GASTO</p></div>
+</div>
+<!-- Mini AI Alert inside row -->
+<div class="py-1 px-3 bg-rose-500/10 rounded-lg flex items-center justify-between border border-rose-500/20 mt-1">
+<div class="flex items-center gap-1.5"><span class="text-[8px] font-bold text-rose-400">⚠️ CPA Elevado: Optimizando audiencias</span></div>
+<button class="text-[7px] font-bold text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded hover:bg-rose-500/30 transition-colors uppercase cursor-pointer pointer-events-auto">APLICAR FIX</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="click-box">
+<div class="click-label">🖱️ Botón "Play/Pause" (Toggle)</div>
+<p>Llama directamente la API del motor: <code>SovereignEngine.updateStatus(platform, objectId, newStatus)</code> actualizando los estados a nivel de servidor Meta/Google y forzando refresco React local.</p>
+</div>
+<div class="click-box">
+<div class="click-label">💰 Sincronización de Presupuesto (Budgets API)</div>
+<p>Los cambios de presupuesto o "Budget" modificados directamente en la tabla de Campañas, se traducen inmediatamente a llamadas de red (Meta, TikTok, Google) a través del Sovereign Engine API, actualizando el límite real de gasto con el que operará la IA.</p>
+</div>
+<h3 class="mt-8" id="r-campaign-tree">2.2 Estructura Anidada (Árbol Táctico)</h3>
+<p>A diferencia de un panel de lectura plano, hacer click en una Campaña revela su arquitectura interna en cascada: <strong>AdSets (Públicos) → Ads (Creativos)</strong>. Cada fila hereda las reglas del superior y permite ajustes granulares.</p>
+<!-- MOCKUP: EXPANDED TREE -->
+<div class="screen-mockup p-4 md:p-6 bg-[#0a0a0f] border border-white/5 rounded-[2rem] mt-4 shadow-xl">
+<!-- Ramo Principal: Campaña -->
+<div class="flex items-center gap-3 p-3 rounded-2xl bg-zinc-900 shadow-lg border border-white/10 relative z-30">
+<button class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg hover:bg-emerald-500/20 transition-colors"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<div class="flex-grow">
+<p class="text-[10px] font-black uppercase text-zinc-400 tracking-widest leading-none">Campaña Madre</p>
+<p class="text-xs font-black text-white uppercase">Ventas Q3 2026 (META)</p>
+</div>
+<div class="text-right flex items-center gap-4">
+<div class="text-right">
+<p class="text-[8px] font-black text-emerald-400 uppercase tracking-widest">ROAS Global</p>
+<p class="text-xs font-black text-white">4.8x</p>
+</div>
+<!-- Inline budget edit -->
+<div class="px-3 py-1.5 rounded-lg bg-black/50 border border-white/10 hover:border-blue-500/50 cursor-text group transition-colors">
+<p class="text-[7px] font-black text-zinc-500 uppercase tracking-widest group-hover:text-blue-400">Pto. Diario</p>
+<p class="text-sm font-mono font-black text-white">$1,240</p>
+</div>
+</div>
+</div>
+<!-- Ramo Secundario: AdSet 1 -->
+<div class="ml-6 md:ml-10 pl-6 border-l-2 border-white/5 mt-3 relative">
+<div class="absolute w-6 h-px bg-white/5 left-0 top-1/2 -mt-px"></div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-zinc-900/60 border border-white/5 hover:border-white/10 transition-colors cursor-pointer group">
+<button class="p-1.5 bg-white/5 text-zinc-400 rounded-md group-hover:bg-white/10"><svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="12"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+<div class="flex-grow">
+<p class="text-[8px] font-bold uppercase text-zinc-500 tracking-widest leading-none">AdSet Público</p>
+<p class="text-[10px] font-black text-zinc-200 uppercase">Retargeting 30 Días</p>
+</div>
+<div class="text-right flex items-center gap-4">
+<p class="text-[10px] font-black text-emerald-400">5.2x</p>
+<div class="px-2 py-1 rounded bg-black/40 border border-transparent hover:border-white/10 cursor-text">
+<p class="text-[9px] font-mono font-black text-zinc-400 hover:text-white">$800</p>
+</div>
+</div>
+</div>
+<!-- Ad Nivel 3 (Anuncios) -->
+<div class="ml-6 md:ml-10 pl-6 border-l-2 border-white/5 mt-2 space-y-2">
+<!-- Ad 1 -->
+<div class="relative flex items-center gap-3 p-2 rounded-lg bg-black/40 border border-white/5 hover:bg-black/60 transition-colors">
+<div class="absolute w-6 h-px bg-white/5 left-0 top-1/2 -mt-px -ml-6"></div>
+<div class="w-8 h-8 rounded bg-zinc-800 flex-shrink-0 flex items-center justify-center text-[6px] font-black text-zinc-600">IMG 1</div>
+<div class="flex-grow">
+<p class="text-[9px] font-black text-white uppercase">Creativo V4 - High Conv</p>
+<p class="text-[7px] text-zinc-500 font-bold uppercase tracking-widest">Activo • 145 Conversiones</p>
+</div>
+<!-- Acción Directa Ad -->
+<button class="px-2 py-1 rounded bg-purple-500/10 text-purple-400 text-[8px] font-black border border-purple-500/20 hover:bg-purple-500/20">DETALLES</button>
+</div>
+<!-- Ad 2 (Perdedor) -->
+<div class="relative flex items-center gap-3 p-2 rounded-lg bg-rose-500/5 border border-rose-500/10">
+<div class="absolute w-6 h-px bg-white/5 left-0 top-1/2 -mt-px -ml-6"></div>
+<div class="w-8 h-8 rounded bg-zinc-800 flex-shrink-0 flex items-center justify-center text-[6px] font-black text-rose-500/50">VID 2</div>
+<div class="flex-grow">
+<p class="text-[9px] font-black text-white uppercase opacity-50">Creativo V2 - Low CTR</p>
+<p class="text-[7px] text-rose-400 font-bold uppercase tracking-widest opacity-80">Fatigado • CPA $85</p>
+</div>
+<!-- Acción Directa Ad Fix -->
+<button class="px-2 py-1 rounded bg-rose-500/20 text-rose-300 text-[8px] font-black border border-rose-500/30">APAGAR</button>
+</div>
+</div>
+</div>
+<!-- Ramo Secundario: AdSet 2 -->
+<div class="ml-6 md:ml-10 pl-6 border-l-2 border-white/5 mt-3 relative">
+<div class="absolute w-6 h-px bg-white/5 left-0 top-1/2 -mt-px"></div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-zinc-900/40 border border-white/5 opacity-70">
+<button class="p-1.5 bg-white/5 text-zinc-600 rounded-md"><svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="12"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<div class="w-1.5 h-1.5 rounded-full bg-zinc-600"></div>
+<div class="flex-grow">
+<p class="text-[8px] font-bold uppercase text-zinc-600 tracking-widest leading-none">AdSet Público</p>
+<p class="text-[10px] font-black text-zinc-500 uppercase">Lookalike 1%</p>
+</div>
+</div>
+</div>
+</div>
+<div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;">
+<div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción Profunda (Árbol y Tarjetas)</div>
+<div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Click Filtro de Tópico (META / TIKTOK chips arriba):</strong> Ejecuta el hook <code>useMemo</code> sobre el estado de React <code>selectedNetwork</code>. La UI instantáneamente "talla" la lista de iteración <code>Array.filter(c =&gt; c.network === 'meta')</code>, redibujando solo las tarjetas pertinentes sin llamar a la base de datos (0ms delay).</div>
+<div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Expandir Nivel 1 (Click en la flecha de la Campaña):</strong> Modifica un mapeo local <code>setExpanded(prev =&gt; {{...prev, [id]: !prev[id]}})</code>. La animación CSS Height hace un slideDown revelando el componente `<adsetlist campaignid="{id}"></adsetlist>` que pinta la segunda indentación (Ej: "Retargeting 30 Días") anidada.</div>
+<div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>3. Expandir Nivel 2 (Click en flecha del AdSet):</strong> Repite la lógica de expansión pero ahora a profundidad 2. Instancia la lista terminal de anuncios físicos `<adslist adsetid="{id}"></adslist>`.</div>
+<div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>4. Modificar Budget Lineal ("PTO. DIARIO"):</strong> Interacción bidireccional pura.
+            <ul class="list-disc ml-6 mt-1 text-zinc-400">
+<li>Al hacer click: El `<span></span>` de "$1,240" se esconde y monta un `<input autofocus="" type="number"/>`.</li>
+<li>Al teclear y presionar `[ENTER]` o salir del input (Blur):</li>
+<li>Se despacha inmediatamente <code>axios.put('/api/v10/campaign/budget', {id: x, b: 1500})</code></li>
+<li>NanoAI Engine contacta nativamente el Graph API de Facebook, renegocia tu límite de crédito diario real, y devuelve 200 OK. La UI marca el input en verde 1 segundo confirmando el comando bancario.</li>
+</ul>
+</div>
+<div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>5. Click en Botón "DETALLES" (Nivel Ad):</strong> Llama a la función global <code>openCreativeDrilldown(ad.id)</code>. Oscurece la interfaz actual y monta por encima el panel de previsualización 1x1 del creativo (El <strong>Drilldown a Nivel Creative</strong> descrito en la Sección 2.3).</div>
+<div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>6. Click en Alarma IA ("⚠️ CPA Elevado: APLICAR FIX" o "APAGAR"):</strong> Atajo táctico. Envía un POST expreso ejecutando el dictamen resolutivo. La UI hace un `toast.success("AdSet pausado en Meta")` sin forzarte a abrir Meta Ads Manager ni el Tab 3.</div>
+</div>
+<h3 id="r-ad-drill">2.3 Drilldown a Nivel Creative (Ad)</h3>
+<p>Al seleccionar un anuncio específico, se monta la vista de detalles. Se compone de previsualización 1x1, gráficas y métricas puntuales del Anuncio. Opciones para <strong>Sovereign Optimization</strong> (Create Variation).</p>
+<!-- MOCKUP: Creative Window -->
+<div class="screen-mockup p-6 bg-[#09090b] flex flex-col md:flex-row gap-6">
+<div class="md:w-[280px] shrink-0 border border-white/5 rounded-2xl relative overflow-hidden bg-black flex items-center justify-center">
+<!-- Using generic target icon as placeholder for image -->
+<div class="w-full aspect-square flex items-center justify-center bg-zinc-900/80 text-zinc-800">IMAGE PLACEHOLDER</div>
+</div>
+<div class="flex-1 flex flex-col min-h-[300px]">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[8px] font-black">ACTIVE</span>
+<span class="text-[8px] text-zinc-500 border border-white/5 px-2 py-0.5 rounded">META TIKTOK</span>
+</div>
+<h4 class="text-xl font-black text-white uppercase tracking-tight">Anuncio Conversión V4</h4>
+</div>
+<div class="text-right">
+<span class="text-2xl font-black text-emerald-400">4.8x</span>
+<p class="text-[8px] font-bold text-zinc-500">ROAS</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 bg-zinc-900/30 p-5 rounded-3xl border border-white/5 mt-auto">
+<div class="flex flex-col items-center gap-1"><span class="text-[10px] font-black text-white">1,500</span><span class="text-[5px] text-zinc-700 uppercase font-black">LIKES</span></div>
+<div class="flex flex-col items-center gap-1"><span class="text-[10px] font-black text-white">10</span><span class="text-[5px] text-zinc-700 uppercase font-black">COMMENTS</span></div>
+<div class="flex flex-col items-center gap-1"><span class="text-[10px] font-black text-white">5</span><span class="text-[5px] text-zinc-700 uppercase font-black">SHARES</span></div>
+</div>
+<div class="p-5 rounded-2xl bg-blue-600/5 border border-blue-500/10 mt-4">
+<p class="text-[7px] font-black text-blue-400 uppercase mb-2">IA ANALYSIS DNA</p>
+<p class="text-[10px] text-zinc-400 italic leading-relaxed">"IA Optimization Triggered: Scaling budget based on performance outliers."</p>
+</div>
+<div class="flex gap-3 pt-4 mt-auto">
+<button class="flex-1 py-3 rounded-xl bg-zinc-900 text-zinc-500 text-[9px] font-black">CERRAR</button>
+<button class="flex-[2] py-3 rounded-xl bg-indigo-600 text-white text-[9px] font-black">CREAR VARIACIÓN (IA)</button>
+</div>
+</div>
+</div><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Inspección Modular del Creativo)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Click Botón 'CERRAR':</strong> Cierra limpia y velozmente la previsualización.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Click Botón 'CREAR VARIACIÓN (IA)':</strong> Al igual que en Drilldown, extrae este anuncio individual como semilla de clonación y navega hacia tab Crear enviando toda la metadata gráfica.</div></div>
+</section>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 3: RENDIMIENTO E IA -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="tab-performance">
+<div class="section-header"><span class="section-num">TAB 3/7</span><h2>🧠 Rendimiento e IA (Performance Engine)</h2></div>
+<p>Anteriormente conocido como "KPI", esta vista (<code>PerformanceView.tsx</code>) sirve como motor analítico y evaluativo. <strong>Aquí es donde evaluamos el rendimiento algorítmico basándonos en los KPIs que previamente definimos en la pestaña de Objetivos.</strong></p>
+<h3 id="r-alerts">3.1 Alertas Sovereign (AI Alerts y Estrategias)</h3>
+<p>El sistema genera alertas proactivas evaluando si los <em>AdSets</em> cumplen con la configuración KPI maestra. Se dividen en Críticas (Rojo), Advertencias (Naranja) y OK (Verde). <strong>Lo más importante es que estas alertas de IA no solo te avisan del problema, sino que te llevan directamente a las estrategias de resolución</strong> (como escalar presupuesto o generar una variación creativa guiada).</p>
+<!-- MOCKUP: AI Alerts -->
+<div class="screen-mockup p-6 bg-[#0a0a0f] grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- CRITICAL ALERT -->
+<div class="flex gap-3 p-4 rounded-2xl border transition-all bg-rose-500/5 border-rose-500/15">
+<div class="flex-shrink-0 w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-rose-500">
+<svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>
+</div>
+<div class="min-w-0 flex flex-col gap-1 flex-1">
+<div class="flex items-start justify-between gap-2">
+<h4 class="text-[9px] font-black text-white uppercase italic tracking-tight line-clamp-1">ROAS POR DEBAJO DEL OBJETIVO</h4>
+<span class="text-[6px] font-black uppercase px-1.5 py-0.5 rounded flex-shrink-0 bg-rose-500/20 text-rose-400">CRITICAL</span>
+</div>
+<p class="text-[8px] text-zinc-400 leading-relaxed line-clamp-2">El ROAS de "Meta Retargeting V2" cayó a 2.1x (Objetivo: 4.0x). El creativo está sufriendo fatiga severa y alta frecuencia.</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[6px] text-zinc-600 uppercase tracking-widest flex items-center gap-1">Ver en Rendimiento</span>
+<button class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/20 text-purple-300 text-[5px] font-black uppercase tracking-widest">
+                            🎨 CREAR VARIACIÓN
+                        </button>
+</div>
+</div>
+</div>
+<!-- WARNING ALERT -->
+<div class="flex gap-3 p-4 rounded-2xl border transition-all bg-amber-500/5 border-amber-500/15">
+<div class="flex-shrink-0 w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-amber-500">
+<svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+</div>
+<div class="min-w-0 flex flex-col gap-1 flex-1">
+<div class="flex items-start justify-between gap-2">
+<h4 class="text-[9px] font-black text-white uppercase italic tracking-tight line-clamp-1">ANOMALÍA EN CPA Y DESGASTE</h4>
+<span class="text-[6px] font-black uppercase px-1.5 py-0.5 rounded flex-shrink-0 bg-amber-500/20 text-amber-400">WARNING</span>
+</div>
+<p class="text-[8px] text-zinc-400 leading-relaxed line-clamp-2">Cómputo anómalo detectado en Leads TikT... El CTR bajó un 15% hoy. Se sugiere inyectar un nuevo hook.</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[6px] text-zinc-600 uppercase tracking-widest flex items-center gap-1">Ver en Rendimiento</span>
+</div>
+</div>
+</div>
+</div><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Escuchas de Kernel y Auto-Pilot)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Click en 'Ver en Rendimiento':</strong> Lleva tu vista profunda a las analíticas puras del AdSet que originó la alerta catastrófica.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Click en el Botón '🎨 CREAR VARIACIÓN' incrustado en la Alerta:</strong> El Kernel identificó a un anuncio desgastado. Al hacer click te transfiere junto al texto original y las instrucciones creativas recomendadas ('Injectar nuevo Hook') directo al Generador AI (Creative Pipeline Tab 4).</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>3. Click Mágico 'Ejecutar Solución Sugerida':</strong> Aplica instantáneamente las directrices del NanoAI Sovereign Engine. Ej: El sistema detecta ROAS &lt; 1. Evalúa perdedores, clicas el botón y el sistema apaga 3 Ads manuales y le pasa un 20% más presupuesto al Ad Ganador por debajo de mesa.</div></div>
+<div class="info-box">
+<div class="info-label">Variación Asistida</div>
+<p>Hacer click en el botón moraado "Crear Variación" enciende un evento <code>nanoai:navigate</code> inyectando el <em>brief</em> de la alerta directamente en el Tab <strong>Crear</strong> (Step 1 - ADN).</p>
+</div>
+<h3 id="r-config">3.2 Configuración Maestra KPI</h3>
+<p>Un panel lateral dentro del Rendimiento e IA permite ajustar con sliders el umbral bajo el cual Sovereign considerará que una campaña ha "fallado".</p>
+<!-- MOCKUP: Sliders -->
+<div class="screen-mockup p-6 bg-[#0a0a0f] max-w-sm">
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-[9px] font-black text-zinc-500 uppercase tracking-widest">ROAS Mínimo Objetivo</span>
+<span class="text-[12px] font-black text-emerald-400">4.5x</span>
+</div>
+<div class="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500" style="width: 45%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-[9px] font-black text-zinc-500 uppercase tracking-widest">CPA Máximo Permitido</span>
+<span class="text-[12px] font-black text-rose-400">$60.00</span>
+</div>
+<div class="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-rose-500" style="width: 60%;"></div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[9px] font-black uppercase tracking-widest">GUARDAR REGLAS MASTER</button>
+</div>
+</div><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Sliders Globales de Control)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Interacción de Arrastre ('Drag') del Slider de ROAS/CPA:</strong> Mover el dial altera la agresividad de detención de pérdida del Robot entero. Se acciona `onChange` grabando tu nueva regla en un JSON central en BD de cliente.</div></div>
+</section>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 4: CREAR (PIPELINE) -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="tab-create">
+<div class="section-header"><span class="section-num">TAB 4/7</span><h2>✨ Crear (Creative Pipeline)</h2></div>
+<p>El hub creativo (<code>CreativePipeline.tsx</code>) automatiza la creación de anuncios mediante un proceso lineal guiado (Stepper de 6 pasos). Construye variaciones tomando como base estructural el ADN de campañas o anuncios ganadores reales de Meta/Google/TikTok.</p>
+<h3 id="r-pipeline-steps">4.1 Los 6 Pasos del Pipeline</h3>
+<ol>
+<li><strong>Paso 1: ADN (Data-Driven Target)</strong><br/>Selecciona un ganador base histórico y auto-detecta la red ideal.</li>
+<li><strong>Paso 2: Meta (Estrategia)</strong><br/>Define el destino (Ej: Inyectar en campaña existente) y pre-carga la métrica objetivo (Ej: ROAS 4.5x).</li>
+<li><strong>Paso 3: Copy Lab</strong><br/>Contacta al Kernel IA para escribir Textos (Titulares y Cuerpo) alineados al tono del cliente y orientados a la métrica seleccionada en Paso 2.</li>
+<li><strong>Paso 4: Visual Lab</strong><br/>Contacta al Vertex AI Imagen (o DALL-E) usando el prompt técnico matemático devuelto por el motor en el Paso 3.</li>
+<li><strong>Paso 5: Hub (Review Final)</strong><br/>Previsualización hiper-realista del anuncio terminado (mockups visuales de estilo Instagram/Facebook). Permite descargas y recortes de formato.</li>
+<li><strong>Paso 6: Distribución (Publish)</strong><br/>Publica instantáneamente en la red de Meta, programa la publicación, o lanza una campaña entera desde cero apuntando directamente a producción.</li>
+</ol>
+<!-- MOCKUP: Creative Pipeline Stepper -->
+<div class="screen-mockup p-6 bg-[#0a0a0f]">
+<!-- Navbar de Pasos -->
+<div class="flex items-center justify-between mb-8 overflow-x-auto custom-scrollbar pb-2">
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center w-8 h-8 rounded-full font-black text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">1</div>
+<span class="text-[10px] font-black uppercase text-emerald-400">ADN</span>
+</div>
+<!-- Connector -->
+<div class="h-[2px] w-8 md:w-12 bg-emerald-500/20"></div>
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center w-8 h-8 rounded-full font-black text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">2</div>
+<span class="text-[10px] font-black uppercase text-emerald-400">META</span>
+</div>
+<div class="h-[2px] w-8 md:w-12 bg-emerald-500/20"></div>
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center w-8 h-8 rounded-full font-black text-xs bg-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-white">3</div>
+<span class="text-[10px] font-black uppercase text-white shadow-purple-500">COPY LAB</span>
+</div>
+<div class="h-[2px] w-8 md:w-12 bg-zinc-800"></div>
+<div class="flex items-center gap-2 opacity-50">
+<div class="flex items-center justify-center w-8 h-8 rounded-full font-black text-xs bg-zinc-800 text-zinc-500">4</div>
+<span class="text-[10px] font-black uppercase text-zinc-500">VISUAL LAB</span>
+</div>
+<div class="h-[2px] w-8 md:w-12 bg-zinc-800"></div>
+<div class="flex items-center gap-2 opacity-50">
+<div class="flex items-center justify-center w-8 h-8 rounded-full font-black text-xs bg-zinc-800 text-zinc-500">5</div>
+<span class="text-[10px] font-black uppercase text-zinc-500">HUB</span>
+</div>
+</div>
+<!-- Contenido Paso 3 (Ejemplo) -->
+<div class="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-6">
+<!-- Izquierda: Formulario/Acción -->
+<div class="p-6 md:p-8 rounded-[2rem] bg-zinc-900 border border-white/5 space-y-6 flex flex-col justify-center min-h-[400px]">
+<div class="flex items-center gap-3">
+<span class="p-2 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+<h3 class="text-xl md:text-2xl font-black text-white italic uppercase tracking-tighter">Motor de Copy (IA)</h3>
+</div>
+<p class="text-sm text-zinc-400">Generando variaciones de texto inyectando los parámetros del ADN ganador y las metas del Paso 2.</p>
+<button class="w-full py-4 rounded-xl bg-purple-600 text-white font-black uppercase text-[10px] tracking-widest shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+                        EJECUTAR CÓMPUTO LLM
+                    </button>
+</div>
+<!-- Derecha: Resumen de ADN -->
+<div class="space-y-3">
+<div class="p-5 rounded-3xl bg-emerald-500/5 border border-emerald-500/20">
+<p class="text-[7px] font-black text-emerald-400 uppercase tracking-widest mb-3">Base Ganadora (DNA)</p>
+<div class="w-full aspect-video rounded-xl border border-white/5 bg-black mb-3 text-center text-xs flex items-center justify-center text-zinc-700">IMAGE DNA</div>
+<p class="text-[10px] font-black text-white truncate">Anuncio Retargeting V2</p>
+<p class="text-[7px] text-zinc-400 uppercase tracking-widest mt-1 italic">Meta | ROAS 5.2x</p>
+</div>
+<div class="p-5 rounded-3xl bg-indigo-500/5 border border-indigo-500/20 space-y-3">
+<p class="text-[7px] font-black text-indigo-400 uppercase tracking-widest">Estrategia Inyectada</p>
+<div class="flex justify-between items-center"><span class="text-[8px] text-zinc-400 uppercase">Campaña Destino</span><span class="text-[8px] font-black text-white">Retargeting V4</span></div>
+<div class="flex justify-between items-center"><span class="text-[8px] text-zinc-400 uppercase">ROAS Objetivo</span><span class="text-[8px] font-black text-indigo-400">4.5x</span></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-white/5 mt-6">
+<button class="px-6 py-3 rounded-full text-[10px] font-black text-zinc-500 hover:text-white transition-colors uppercase tracking-widest">← VOLVER AL PASO 2</button>
+<button class="px-8 py-3 rounded-full bg-white text-black text-[10px] font-black transition-transform hover:scale-105 uppercase tracking-widest shadow-[0_0_20px_rgba(255,255,255,0.2)]">SIGUIENTE PASO →</button>
+</div>
+</div><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Embudo de 6 Pasos)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Click Botón 'Siguiente Paso' (Next):</strong> No recarga ninguna pantalla. El Stepper Component muta en memoria, guardando inputs de configuración y cargando silenciosamente el siguiente bloque de interfaces `Step+1`.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Click de Selección Múltiple de Assets (Imágenes/Variaciones de Texto):</strong> Permite marcar/desmarcar imágenes AI autogeneradas, resaltándolas en color neón, agregando la string Base64 del elemento al payload maestro `creativePayload` pre-publicación.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>3. Click Final 'Deploy / Sovereign AI':</strong> Acapara todo el pipeline. Compila la imagen, copy IA, y estructura Ads, y ejecuta el Endpoint maestro `POST /api/deploy` publicando instantáneamente la nueva campaña en el Meta Business Account del cliente sin fallos. El UI se bloquea trazando una línea animada estelar de progreso hasta emitir 'CAMPAÑA LIVE'.</div></div>
+<div class="info-box">
+<div class="info-label">Visual Lab Preview</div>
+<p>En el paso 5 (Hub Final), la plataforma renderiza un teléfono animado (vía CSS 3D/Framer Motion) mostrando exactamente cómo se verá la imagen dentro de la UI de Instagram o TikTok. El botón <em>Go Live</em> inicia la subida binaria real de asset y copy a Meta ADS.</p>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 5: ORGANIC STUDIO -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="tab-organic">
+<div class="section-header"><span class="section-num">TAB 5/7</span><h2>📱 Organic Studio (Redes Sociales)</h2></div>
+<p>El centro de comando para posteos no pagados (<code>OrganicStudio.tsx</code>). Permite subir imágenes manuales, crearlas con IA, o usar la función <strong>Strategic Mesh (Malla Estratégica)</strong> para calendarizar todo un mes de contenido automático en base a un tema.</p>
+<h3 id="r-organic-modes">5.1 Modos de Creación</h3>
+<p>Existen dos modos principales seleccionables por botones tipo <em>segment-control</em>.</p>
+<ul class="list-disc ml-6 text-zinc-300">
+<li><strong>Contenido Único:</strong> Formularios para Tema, Red Social (Meta, Insta, TikTok, YouTube), Formato, y un lienzo dual (Generador de IA + TextBox de Copy con botones de cambio de tono).</li>
+<li><strong>Malla Estratégica (Mesh Grid):</strong> 3 plantillas maestras (Escalamiento, Branding, Tráfico) que al seleccionarse disparan a la API <code>/api/v1/mesh/generate</code> para devolver un mes de contenido diversificado.</li>
+</ul>
+<!-- MOCKUP: Composer -->
+<div class="screen-mockup p-6 bg-[#0a0a0f]">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xs font-black text-white uppercase tracking-widest">Definición Estructural</h3>
+<div class="flex p-1 rounded-xl bg-white/5 border border-white/5">
+<button class="px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest bg-white text-black text-zinc-500">Contenido Único</button>
+<button class="px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest bg-transparent text-zinc-500">Malla (Mesh)</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+<!-- Left: Generador de Imágenes -->
+<div class="space-y-3">
+<div class="p-1 rounded-2xl bg-black/40 border border-white/5 aspect-square flex items-center justify-center text-center">
+<div class="space-y-3 text-zinc-700 p-6">
+<p class="text-[9px] font-black uppercase text-white">SUBIR IMAGEN MANUAL</p>
+<div class="h-px w-6 bg-white/5 mx-auto"></div>
+<p class="text-[7.5px] font-bold uppercase opacity-50">o usa el motor de IA abajo</p>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
+<p class="text-[9px] font-black text-zinc-600 uppercase tracking-widest">Generador de Imágenes (IA)</p>
+<textarea class="w-full h-20 bg-black/50 rounded p-2 text-xs font-medium text-white outline-none resize-none border border-white/10" placeholder="Ej: Un desarrollador usando NanoAI..."></textarea>
+<button class="w-full py-3 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest">GENERAR CON IA</button>
+</div>
+</div>
+<!-- Right: Copy & Deployment -->
+<div class="space-y-4">
+<div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3 h-[250px] flex flex-col">
+<p class="text-[9px] font-black text-zinc-700 uppercase">Texto y Alma del Post (Copy)</p>
+<textarea class="flex-grow w-full bg-transparent text-xs font-medium border-none outline-none resize-none text-zinc-300" placeholder="Escribe el alma de tu post aquí..."></textarea>
+<div class="flex gap-2 border-t border-white/5 pt-4">
+<button class="px-3 py-1.5 rounded-lg bg-white/5 text-[8px] font-black text-zinc-400 uppercase">Sugerir Tags</button>
+<button class="px-3 py-1.5 rounded-lg bg-white/5 text-[8px] font-black text-zinc-400 uppercase">Cambiar Tono</button>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-black border border-white/10">
+<p class="text-[8px] font-black text-rose-400 uppercase tracking-widest mb-3">Integración con Pauta Automática</p>
+<p class="text-[10px] text-zinc-400 leading-tight mb-4">Puedes asociar este posteo orgánico a una Campaña y Conjunto de Anuncios existentes. Al publicarlo, NanoAI lo inyectará directamente al AdSet de Meta.</p>
+<select class="w-full bg-white/5 rounded-lg p-2.5 text-[9px] font-black text-white border border-white/10 outline-none appearance-none mb-3">
+<option>-- Publicación Orgánica Independiente --</option>
+<option>Campaña Ventas 2026</option>
+</select>
+<button class="w-full py-3.5 rounded-2xl bg-white text-black text-[10px] font-black uppercase tracking-widest mt-2">PUBLICAR AHORA</button>
+<button class="w-full py-2.5 rounded-2xl bg-white/5 border border-white/10 text-zinc-500 text-[9px] font-black uppercase tracking-widest mt-2 hover:bg-white/10 hover:text-white transition-all">PROGRAMAR (SCHEDULE)</button>
+</div>
+</div>
+</div>
+</div><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Organizador Táctico Multi-Red)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Tocar Segment-Controller Superior (Contenido Único vs Malla):</strong> Al presionar un switch muta un Enum interno de React. La pantalla se corta revelando bien o el creador de un Post estándar manual o bien el analizador de Grilla Fractal (Social Mesh D3 Engine).</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Click Sobre esferas 3D de Publicaciones (Vista Malla):</strong> Posicionar el mouse centra la cámara WebGL/D3 y descarga todos los likes, impresiones e interacción viva del post inyectándolas en el Panel Lateral Reactivo para tu escrutinio.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>3. Click en Botones 'Sugerir Tags' / 'Cambiar Tono':</strong> Realizan un micro-viaje de ida y vuelta con un LLM de contexto corto inyectando hashtags en el textarea o re-escribiendo agresivamente/amigablemente tu posteo en tiempo real.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>4. Click Botón 'Publicar Ahora / Programar':</strong> Distribuye asíncronamente (vía Cola RabbitMQ/Redis simulada) al Instagram y LinkedIn asignado usando sus APIs oficiales.</div></div>
+</section>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 6: VIDEO STUDIO -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="tab-video">
+<div class="section-header"><span class="section-num">TAB 6/7</span><h2>🎬 Video Studio (TTS &amp; Subtítulos AI)</h2></div>
+<p>Un editor interno (<code>VideoStudio.tsx</code>) para componer anuncios de video verticales (9:16) ideales para TikTok, Reels y Shorts. Genera un video terminado que incluye una voz en off sintética ultra-realista y subtítulos superpuestos automáticamente.</p>
+<h3 id="r-video-workflow">6.1 Flujo de Edición</h3>
+<p>El estudio utiliza un formato basado en <em>Slides</em> (Escenas):</p>
+<ol>
+<li><strong>Canvas (Izquierda):</strong> Muestra la imagen o el clip de video asociado a la escena actual. Permite subir el asset binario directamente haciendo clic en el centro.</li>
+<li><strong>Línea de Tiempo (Abajo):</strong> Navegación entre escenas. Cada escudo tiene un indicador de su texto asignado y duración automática/manual.</li>
+<li><strong>Propiedades (Derecha):</strong> Panel configurador donde se inyecta el <strong>Guión IA</strong> (lo que dirá la voz TTS y se mostrará como subtítulos estilo TikTok), el modelo de voz requerido (Ej: Jorge ES-MX), y el tiempo en pantalla.</li>
+</ol>
+<!-- MOCKUP: Video Studio -->
+<div class="screen-mockup p-6 bg-[#0a0a0f]">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h1 class="text-xl font-black text-white glow-text">Video Studio 🎬</h1>
+<p class="text-[10px] text-zinc-400 mt-1">Crea videos con subtítulos y audio IA al instante</p>
+</div>
+<button class="px-6 py-2 rounded-xl text-xs font-bold text-white shadow-lg overflow-hidden relative group" style="background: linear-gradient(135deg, #8b5cf6, #c084fc);">
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+<span class="relative z-10 flex items-center gap-2"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Exportar Video</span>
+</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-[1fr_250px] gap-6">
+<!-- Zona Principal (Canvas + Secuencia) -->
+<div class="flex flex-col gap-6">
+<!-- Canvas Central -->
+<div class="flex-grow bg-zinc-900/40 rounded-2xl flex items-center justify-center p-6 border border-white/5 relative overflow-hidden min-h-[300px]">
+<div class="h-full aspect-[9/16] bg-black/40 rounded-xl overflow-hidden border border-white/10 shadow-2xl relative">
+<!-- Imagen simulada -->
+<div class="absolute inset-0 bg-zinc-800 flex flex-col items-center justify-center gap-3 text-zinc-600">
+<svg fill="none" height="40" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="40"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+<p class="text-[9px] font-bold font-mono">1080x1920</p>
+</div>
+<!-- Mockup Subtítulo -->
+<div class="absolute bottom-16 left-0 right-0 px-6 z-20">
+<div class="bg-black/40 backdrop-blur-sm p-3 rounded-xl border border-white/10 shadow-xl">
+<p class="text-white font-black text-center text-xs leading-snug drop-shadow-md">
+                                        ¡Hola! Bienvenidos a NanoAI Video Studio.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline -->
+<div class="h-28 bg-zinc-900/60 rounded-2xl p-4 flex flex-col">
+<h3 class="text-[9px] font-black text-zinc-400 uppercase tracking-widest mb-3 px-1">Secuencia (1 slides)</h3>
+<div class="flex gap-3 overflow-x-auto h-full px-1">
+<div class="h-full aspect-video rounded-xl border-2 border-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.4)] relative flex-shrink-0 bg-white/5 flex items-center justify-center">
+<span class="text-lg font-black text-zinc-700">1</span>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-2 text-left">
+<p class="text-[8px] font-bold text-white truncate w-full">¡Hola! Bienvenidos a...</p>
+<p class="text-[7px] text-zinc-400 font-mono mt-0.5">Auto</p>
+</div>
+</div>
+<div class="h-full aspect-video rounded-xl border-2 border-dashed border-white/10 flex-shrink-0 flex flex-col items-center justify-center gap-2 group cursor-pointer hover:border-purple-500/50 hover:bg-purple-500/5 transition-all">
+<svg class="w-5 h-5 text-zinc-500 group-hover:text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg>
+<span class="text-[8px] uppercase font-black tracking-widest text-zinc-600 group-hover:text-purple-400">Añadir</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Propiedades -->
+<div class="bg-zinc-900/60 rounded-2xl p-5 border border-white/5">
+<h2 class="text-[10px] font-black text-white flex items-center gap-2 mb-6 uppercase tracking-widest">
+<span class="text-purple-400">⚙</span> Propiedades Slide 1
+                    </h2>
+<div class="space-y-5">
+<div class="space-y-2">
+<label class="text-[8px] font-black uppercase tracking-widest text-zinc-400">Guión / Subtítulos</label>
+<textarea class="w-full h-24 bg-black/40 border border-white/10 rounded-xl p-3 text-[10px] text-white outline-none resize-none">¡Hola! Bienvenidos a NanoAI Video Studio.</textarea>
+</div>
+<div class="space-y-2">
+<label class="text-[8px] font-black uppercase tracking-widest text-zinc-400">Voz IA</label>
+<div class="bg-black/40 border border-white/10 rounded-xl p-1">
+<button class="w-full py-1.5 px-3 text-left text-[9px] font-semibold rounded-lg bg-white/10 text-white flex justify-between items-center">
+                                    Jorge (ES-MX) <div class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_5px_#60a5fa]"></div>
+</button>
+<button class="w-full py-1.5 px-3 text-left text-[9px] font-semibold rounded-lg text-zinc-500">Dalia (ES-MX)</button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[8px] font-black uppercase tracking-widest text-zinc-400">Duración (Segundos)</label>
+<input class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-[10px] text-white outline-none" placeholder="Auto" type="number"/>
+</div>
+</div>
+</div>
+</div>
+</div><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Editor Visual AI-Drive)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Click en el Canvas Principal de Pre-visualización:</strong> Abre OS File Dialog para inyectar videos primarios B-Roll u imágenes base como fondo absoluto del render.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Click Selector 'Voz IA' (Combo Box):</strong> Muta el modelo acústico seleccionado. Un React Hook `useAudioSynthesizer` recalcula en vivo cuántos segundos netos tomaría pronunciarlo redimensionando milimétricamente el timeline (la pista inferior) expandiendo o comprimiendo su escudo.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>3. Click en una Secuencia de la Línea de Tiempo Inferior:</strong> Fija el `FocusedNode`, abriendo a mano derecha literalmente **sólo** las propiedades, guion y parámetros estéticos que convienen a esa escena #2 o escena #3 del video general.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>4. Click 'Exportar Video':</strong> Acciona una instancia web-worker ffmpeg que compila audio + fondo + SRT overlays. La pantalla pinta un spinner bloqueante y envía un blob link al finalizar.</div></div>
+</section>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 7: CONFIGURACIÓN -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="tab-settings">
+<div class="section-header"><span class="section-num">TAB 7/7</span><h2>⚙ Configuración (Integraciones &amp; Rotación API)</h2></div>
+<p>El panel maestro (<code>CompanySettingsView.tsx</code>) administra la identidad de la marca y las conexiones a los ecosistemas externos. Aquí es donde se define el sistema de "Rotación de Tokens" (API Key Pool) que impide que la IA se quede bloqueada por rate-limits.</p>
+<h3 id="r-brand">7.1 Perfil de Marca</h3>
+<p>Control de datos base (Nombre, Sector, Web), Paleta de Colores (inyectada a los creativos), Tipografías Oficiales, y Presupuesto Mensual Base.</p>
+<h3 id="r-api-rotation">7.2 Pool de Conexiones API (Rotación Round-Robin)</h3>
+<p>A diferencia de CRMs normales, NanoAI no usa un solo token por plataforma. Permite asignar N tokens/cuentas a una misma red (Meta, Google, TikTok). El <code>SovereignEngine</code> escoge dinámicamente el token menos saturado al publicar o sincronizar, garantizando un uptime publicitario del 99.9%.</p>
+<div class="info-box mb-4">
+<div class="info-label">Algoritmo de Rotación Sovereign (Anti-Ban)</div>
+<p class="mb-2">Uno de los secretos arquitectónicos de NanoAI es su inmunidad a bloqueos de rate-limit. Dado que publicamos cientos de variaciones creativas (Tab 4 y 5) y escaneamos ingresos minuto a minuto, una sola cuenta de Facebook/Google terminaría suspendida por exceso de tráfico. <strong>¿La Solución?: Multi-Token Round-Robin</strong>.</p>
+<div class="bg-black/40 p-3 rounded-lg border border-white/5 font-mono text-xs text-zinc-400 mt-2">
+                1. El Pipeline Creativo genera 50 anuncios en base64.<br/>
+                2. El Router lee <code>optimus.json</code> donde residen 4 Tokens válidos para este Cliente.<br/>
+                3. Pide el State de cada Token. Descubre que el Token 1 llegó al 90% de su RateLimit.<br/>
+                4. Coge el Token 2 (que está a 0% de uso).<br/>
+                5. Pública las 50 campañas a través de la identidad del Token 2 y lo marca como 'Enfriándose'.
+            </div>
+<p class="mt-3 text-sm text-zinc-300">Esta logística garantiza que el ecosistema nunca se detenga, logrando un <strong>uptime absoluto</strong> de subida y sincronización de leads sin violar las políticas antispam de las plataformas metaverso.</p>
+</div>
+<!-- MOCKUP: Settings -->
+<div class="screen-mockup p-6 bg-[#0a0a0f]">
+<div class="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
+<div class="flex items-center gap-3">
+<div class="h-px w-8 rounded-full bg-gradient-to-r from-blue-500 to-transparent"></div>
+<div>
+<h2 class="text-xl font-black text-white tracking-tight leading-tight">TechPro Solutions</h2>
+</div>
+</div>
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[8px] font-black uppercase bg-white/5 border border-white/10 text-emerald-500">
+                    KERNEL ONLINE
+                </button>
+</div>
+<!-- Tabs de sección -->
+<div class="flex gap-1.5 mb-6">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-[10px] font-black uppercase text-zinc-500 bg-white/[0.02]">🏢 MARCA Y PERFIL</button>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-[10px] font-black uppercase text-blue-500 bg-blue-500/10 border border-blue-500/20">🔌 4 APIS CONECTADAS</button>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-[10px] font-black uppercase text-zinc-500 bg-white/[0.02]">⚙️ AVANZADO</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Meta Ads Integration Card -->
+<div class="rounded-xl overflow-hidden shadow-sm border border-blue-600/30 bg-[#0a0a10]">
+<div class="w-full flex items-center gap-2.5 p-3">
+<div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-blue-600/10 border border-blue-600/15">📘</div>
+<div class="flex-grow min-w-0">
+<div class="flex items-center gap-2 flex-wrap mb-0.5">
+<span class="text-white font-black text-sm">Meta Ads (FB/IG)</span>
+<span class="text-[7px] font-black px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">● CONECTADO</span>
+<span class="text-[7px] font-black px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">🔄 ROTACIÓN ACTIVA · 3 TOKENS</span>
+</div>
+<p class="text-zinc-600 text-[9px]">Meta Graph API</p>
+</div>
+</div>
+<div class="p-3 bg-black/20 border-t border-white/5 space-y-3">
+<!-- Key Slot 1 -->
+<div class="p-3 rounded-xl bg-white/[0.02] border border-blue-600/20 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-[9px] font-black text-blue-500">Token Principal</span>
+<svg fill="none" height="12" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="12"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<div>
+<label class="text-[7px] font-black text-zinc-600 uppercase mb-1 block">Access Token</label>
+<input class="w-full px-3 py-1.5 rounded-lg text-xs text-zinc-500 bg-zinc-900 border border-zinc-800" readonly="" type="password" value="EAAxxxxxxxxxxxxxxxxxxxxx"/>
+</div>
+</div>
+<!-- Key Slot 2 -->
+<div class="p-3 rounded-xl bg-white/[0.02] border border-blue-600/20 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-[9px] font-black text-blue-500">Token Respaldo A</span>
+<svg fill="none" height="12" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="12"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<div>
+<label class="text-[7px] font-black text-zinc-600 uppercase mb-1 block">Access Token</label>
+<input class="w-full px-3 py-1.5 rounded-lg text-xs text-zinc-500 bg-zinc-900 border border-zinc-800" readonly="" type="password" value="EAAzzzzzzzzzzzzzzzzzzzzz"/>
+</div>
+</div>
+<!-- Add Key Button -->
+<button class="w-full py-2 flex items-center justify-center gap-2 rounded-xl text-[9px] font-black border border-dashed border-zinc-700 text-zinc-500 uppercase">
+                            + Añadir Token de Rotación
+                        </button>
+</div>
+</div>
+<!-- Resumen Estado General -->
+<div class="space-y-4">
+<div class="p-5 rounded-2xl bg-zinc-900/60 border border-white/5 text-left h-fit flex flex-col justify-center">
+<p class="text-[8px] font-black text-zinc-500 uppercase tracking-widest mb-2">Sync de Entorno (Kernel)</p>
+<p class="text-xs text-zinc-400 mb-4">La última inyección masiva de datos ocurrió a las 14:00. Todas las APIs devolvieron código 200 OK.</p>
+<button class="px-4 py-2 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-xl text-[10px] font-black uppercase">
+                            ⚙ FORZAR SYNC AHORA
+                        </button>
+</div>
+<div class="p-5 rounded-2xl bg-rose-500/5 border border-rose-500/20 text-left h-fit">
+<p class="text-sm font-black text-rose-400 mb-1">Zona de Peligro</p>
+<p class="text-[10px] text-zinc-500 mb-4">Eliminar esta cuenta purgará todas las cachés y desconectará permanentemente las APIs de publicación.</p>
+<button class="px-4 py-2 bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-xl text-[10px] font-black uppercase opacity-50">
+                            Eliminar Marca (Deshabilitado)
+                        </button>
+</div>
+</div>
+</div>
+</div><div class="click-mechanics-box" style="background: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 16px 20px; margin: 20px 0; border-radius: 0 12px 12px 0;"><div class="click-mechanics-title" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">⚡ Mecánica de Interacción (Centro de Control Engine)</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>1. Click en la Caja/Acordeón Principal de META (Irradiando Azul):</strong> El sistema CSS destapa la rejilla secreta del Pool Multi-Token listando infinitas keys autorizadas almacenadas en JSON seguro que el sistema de rotación puede usar.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>2. Click en Botón 'Test Ping' / Ojo Monitor:</strong> Manda un pull HTTP fantasma muy ligero averiguando la supervivencia y RateLimit de la credencial contra Facebook y pintar de verde ('CONNECTED') u oscurecer si fue baneada, mantieniéndote informado de bloqueos técnicos del servidor real.</div><div class="click-step" style="margin-bottom: 8px; font-size: 13px; color: #e4e4e7; line-height: 1.5;"><strong>3. Escribir y darle Enter a Añadir Token de Rotación:</strong> Inserta permanentemente las credenciales extendidas agregando resiliencia del 99.9% publicitaria a las subidas de los Tabs #4 Create y #5 Organic.</div></div>
+</section>
+</div>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="faq-qa">
+<div class="section-header"><span class="section-num">Q&amp;A</span><h2>💡 Preguntas y Respuestas Críticas (Q&amp;A)</h2></div>
+<p class="mb-6">Correcciones y aclaraciones definitivas sobre la lógica del negocio detrás de la interfaz de usuario NanoAI para evitar confusiones estratégicas.</p>
+<div class="space-y-4">
+<div class="p-5 rounded-2xl bg-zinc-900/60 border border-white/5">
+<h4 class="text-sm font-black text-white mb-2 flex items-center gap-2"><span class="text-purple-500">Q.</span> ¿Por qué eliminamos el Topbar de Métricas con el Ojo y el ROAS Global?</h4>
+<p class="text-sm text-zinc-400"><strong class="text-emerald-400">A.</strong> Porque mostraba "falsos positivos". Es un error estratégico mezclar KPIs de ventas con KPIs de Branding Global. La versión final 2026 limpia el topbar (ahora solo muestra conectividad y el Pulse Monitor) y relega los números estrictamente a la Pestaña 1 (Estado de Mando), donde los datos financieros son puros, segmentados matemáticamente bajo un solo Objetivo a la vez, y fiables al 100%.</p>
+</div>
+<div class="p-5 rounded-2xl bg-zinc-900/60 border border-white/5">
+<h4 class="text-sm font-black text-white mb-2 flex items-center gap-2"><span class="text-purple-500">Q.</span> ¿Cuál es la verdadera diferencia entre Campañas (Tab 2) y Rendimiento (Tab 3)?</h4>
+<p class="text-sm text-zinc-400"><strong class="text-emerald-400">A.</strong> <strong>Las Campañas (Tab 2) definen los Requisitos; el Rendimiento (Tab 3) impone las Soluciones.</strong> En Tab 2 te conectas a la red y defines "¿A dónde va la plata?" (Budget) y "¿Qué debo lograr?" (KPI baseline). En el Tab 3, el Sistema Sovereign y sus redes neuronales juzgan si lo lograste o fallaste, enviando Alertas Críticas (Rojas o Amarillas) que incluyen un botón mágico de auto-fix para arreglar tu campaña perdedora instantáneamente.</p>
+</div>
+<div class="p-5 rounded-2xl bg-zinc-900/60 border border-white/5">
+<h4 class="text-sm font-black text-white mb-2 flex items-center gap-2"><span class="text-purple-500">Q.</span> Cuando el Tab 3 me avisa de un Creativo quemado, ¿Qué hace la variación automática?</h4>
+<p class="text-sm text-zinc-400"><strong class="text-emerald-400">A.</strong> Al hacer clic en "Ejecutar Optimización o Generar Variación" desde una Alerta, la app ejecuta una mutación asíncrona inyectando el Brief técnico dictaminado por la IA directamente en el Tab 4 (Crear Pipeline). Te traslada a ese tab con todo el ADN (copys/imágenes viejos) ya seleccionados para que tu único trabajo sea darle a "Next -&gt; Generar IA" y sacar combinaciones frescas.</p>
+</div>
+<div class="p-5 rounded-2xl bg-zinc-900/60 border border-white/5">
+<h4 class="text-sm font-black text-white mb-2 flex items-center gap-2"><span class="text-purple-500">Q.</span> ¿Para qué sirve el sistema de Múltiples Tokens en Configuración (Tab 7)?</h4>
+<p class="text-sm text-zinc-400"><strong class="text-emerald-400">A.</strong> Representa el escudo de resiliencia del Sovereign Engine. Como el Tab 4 (Pipelines Generativos) inyecta docenas de Ads a Facebook, Meta suele bloquear (rate-limit) rápidamente cualquier cuenta que abuse de la API en segundos. La UI lista varios Tokens para que en background, el Round-Robin enrute el tráfico saltando de Token en Token, evitando los strikes de IP y asegurando que las campañas siempre suban estables.</p>
+</div>
+</div>
+</section>
+</body>
+</html>

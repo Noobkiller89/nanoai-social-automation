@@ -1,0 +1,12 @@
+{
+  "site_package_search_strategy": "pep561",
+  "source_directories": [
+    {"root": "."}
+  ],
+  "search_path": [
+    {"site-package": "venv_win\\Lib\\site-packages"},
+    {"site-package": "venv\\Lib\\site-packages"}
+  ],
+  "python_version": "3.14",
+  "ignore_all_errors": true
+}

@@ -1,0 +1,16 @@
+{
+  "venvPath": ".",
+  "venv": "venv_win",
+  "pythonVersion": "3.14",
+  "pythonPlatform": "Windows",
+  "include": ["kernel"],
+  "ignore": [],
+  "reportMissingImports": "none",
+  "reportMissingModuleSource": "none",
+  "reportUnknownVariableType": "none",
+  "reportUnknownMemberType": "none",
+  "reportUnknownArgumentType": "none",
+  "reportAttributeAccessIssue": "none",
+  "reportOperatorIssue": "none",
+  "typeCheckingMode": "off"
+}
