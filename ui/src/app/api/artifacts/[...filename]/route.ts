@@ -12,7 +12,7 @@ export async function GET(
     const filenameJoined = params.filename.join("/"); // for logging/testing
     
     // Brain directory provided in context
-    const artifactDir = "C:\\Users\\erick\\.gemini\\antigravity\\brain\\e55a52b2-fef9-4656-a308-92fb6dab4d99";
+    const artifactDir = process.env.ARTIFACT_DIR || "./artifacts";
     const filePath = path.join(artifactDir, pathJoined);
     
     console.log(`[DEBUG ARTIFACT API] Filename: ${filenameJoined}`);
