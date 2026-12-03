@@ -87,4 +87,4 @@ Environment variables (examples): `TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, platfo
 ## Status
 Working platform offered to small-business clients; this repository is a cleaned showcase of the code.
 
-Author: **Erick Ricaurte** — Quito, Ecuador · NanoAI Solutions
+A venture of **Marshall Angle LLC**. Author: **Erick Ricaurte** — Quito, Ecuador · NanoAI Solutions
